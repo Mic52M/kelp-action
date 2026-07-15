@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+.env.local
+# NOTE: dist/ is INTENTIONALLY committed. GitHub runs the Action from the
+# bundled dist/index.js — a marketplace consumer never runs `npm install`
+# in this repo, so leaving dist untracked would ship a broken action.
+

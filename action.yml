@@ -1,0 +1,42 @@
+name: "kelp/check"
+description: "Fail the PR when Kelp detects new critical or high security findings against the base branch."
+author: "Kelp Security"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  kelp-url:
+    description: "Base URL of the Kelp API. Defaults to https://kelp.dev — override for staging or self-hosted."
+    required: false
+    default: "https://kelp.dev"
+  github-token:
+    description: "GitHub token used to authenticate against Kelp (server round-trips it against GET /repos to prove the workflow's identity). Defaults to secrets.GITHUB_TOKEN."
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "Comma-separated severities that fail the check when introduced by the PR. Defaults to 'critical,high'."
+    required: false
+    default: "critical,high"
+  poll-timeout-seconds:
+    description: "How long the Action waits for the scan to finish before giving up. Defaults to 300s."
+    required: false
+    default: "300"
+
+outputs:
+  scan-id:
+    description: "Kelp scan id (uuid) produced by this run."
+  new-critical:
+    description: "Count of new critical findings introduced by this PR."
+  new-high:
+    description: "Count of new high findings introduced by this PR."
+  new-medium:
+    description: "Count of new medium findings introduced by this PR."
+  new-low:
+    description: "Count of new low findings introduced by this PR."
+  status:
+    description: "Final scan status: succeeded | failed | timeout | error."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
